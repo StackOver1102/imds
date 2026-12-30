@@ -70,7 +70,7 @@ export async function seed(payload: Payload) {
       slug: 'settings', locale, context,
       data: {
         ...g.settings, fullName: 'Intelligent Management Development Solution', phone: '+84978963343', email: 'iMDSVietnam@gmail.com',
-        mapQuery: 'TT18 Khu đô thị Văn Phú, Hà Đông, Hà Nội',
+        mapQuery: '52 TT6 Khu đô thị Văn Phú, phường Kiến Hưng, Hà Nội',
       },
     })
   }

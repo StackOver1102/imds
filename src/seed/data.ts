@@ -236,7 +236,7 @@ export const globalsData = {
       ],
     },
     platform: { title: 'iMDS Platform', intro: 'Nền tảng số của iMDS đang được phát triển. Để lại thông tin để nhận tin khi ra mắt.', comingSoon: true },
-    settings: { companyName: 'Công ty Cổ phần iMDS Việt Nam', slogan: 'Kiến tạo tương lai xanh và phát triển bền vững', address: 'Số 15 TT18 Khu đô thị Văn Phú, Kiến Hưng, Hà Nội' },
+    settings: { companyName: 'Công ty Cổ phần iMDS Việt Nam', slogan: 'Kiến tạo tương lai xanh và phát triển bền vững', address: 'Số 52 TT6 Khu đô thị Văn Phú, phường Kiến Hưng, Hà Nội' },
   },
   en: {
     home: {
@@ -282,7 +282,7 @@ export const globalsData = {
       ],
     },
     platform: { title: 'iMDS Platform', intro: 'The iMDS digital platform is in development. Leave your details to hear when it launches.', comingSoon: true },
-    settings: { companyName: 'iMDS Vietnam Joint Stock Company', slogan: 'Building a green future and sustainable growth', address: 'No. 15 TT18, Van Phu Urban Area, Kien Hung, Hanoi, Vietnam' },
+    settings: { companyName: 'iMDS Vietnam Joint Stock Company', slogan: 'Building a green future and sustainable growth', address: 'No. 52 TT6, Van Phu Urban Area, Kien Hung Ward, Hanoi, Vietnam' },
   },
   zh: {
     home: {
@@ -329,7 +329,7 @@ export const globalsData = {
       ],
     },
     platform: { title: 'iMDS 平台', intro: 'iMDS 数字平台正在开发中。请留下联系方式，上线时我们会通知您。', comingSoon: true },
-    settings: { companyName: 'iMDS 越南股份公司', slogan: '共建绿色未来，推动可持续发展', address: '越南河内市建兴坊文富新区 TT18-15 号' },
+    settings: { companyName: 'iMDS 越南股份公司', slogan: '共建绿色未来，推动可持续发展', address: '越南河内市建兴坊文富新区 TT6-52 号' },
   },
 }
 
