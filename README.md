@@ -38,6 +38,16 @@ Mỗi lần đẩy code lên nhánh `main`, GitHub Actions gọi VPS chạy `dep
 
 Trên VPS, mã nguồn nằm ở `/opt/imds`, bản sao lưu ở `/opt/imds-backups` (giữ 14 bản gần nhất). Đừng sửa trực tiếp mã nguồn trên VPS vì lần cập nhật sau sẽ ghi đè. Mật khẩu nằm trong `/opt/imds/.env`.
 
+### Đang tạm dùng địa chỉ IP
+
+Web mở tại `http://72.60.79.228:8090`, cấu hình ở `deploy/nginx-ip.conf`. Trang quản trị bị chặn từ bên ngoài vì chưa có HTTPS. Để vào quản trị, chạy lệnh sau, giữ cửa sổ mở rồi vào `http://localhost:3017/admin`:
+
+```bash
+ssh -L 3017:127.0.0.1:3017 root@72.60.79.228
+```
+
+Khi có tên miền: dùng `deploy/nginx.conf` (đổi cổng thành 3017), chạy certbot, đổi `SITE_URL` trong `/opt/imds/.env`, chạy lại deploy, rồi gỡ cổng 8090.
+
 ## Sao lưu
 
 ```bash
