@@ -1,0 +1,3 @@
+/* Font có chân mặc định của khung soạn thảo hiển thị sai dấu tiếng Việt. */
+:root { --font-serif: var(--font-body); }
+.rich-text-lexical .ContentEditable__root { font-family: 'Segoe UI', system-ui, -apple-system, Roboto, Arial, sans-serif; }

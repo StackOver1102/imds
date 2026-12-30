@@ -1,0 +1,43 @@
+{
+  "name": "imds-website",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "payload": "payload",
+    "migrate": "payload migrate",
+    "migrate:create": "payload migrate:create",
+    "generate": "payload generate:types && payload generate:importmap",
+    "seed": "payload run src/seed/run.ts"
+  },
+  "dependencies": {
+    "@payloadcms/db-postgres": "^3.97.0",
+    "@payloadcms/email-nodemailer": "^3.97.0",
+    "@payloadcms/next": "^3.97.0",
+    "@payloadcms/plugin-seo": "^3.97.0",
+    "@payloadcms/richtext-lexical": "^3.97.0",
+    "@payloadcms/translations": "^3.97.0",
+    "@payloadcms/ui": "^3.97.0",
+    "graphql": "^16.16.0",
+    "next": "^16.5.3",
+    "payload": "^3.97.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "sharp": "^0.35.6"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^22.20.8",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^5.9.3"
+  }
+}

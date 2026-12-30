@@ -1,0 +1,13 @@
+# PostgreSQL cho môi trường phát triển trên máy cá nhân
+name: imds-dev
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: imds
+      POSTGRES_PASSWORD: imds_dev
+      POSTGRES_DB: imds
+    ports: ["127.0.0.1:5439:5432"]
+    volumes: ["pgdata:/var/lib/postgresql/data"]
+volumes:
+  pgdata:

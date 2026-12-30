@@ -1,0 +1,102 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-navy: #0e2a4d;
+  --color-navy-deep: #091d38;
+  --color-teal: #0a7480;
+  --color-teal-deep: #075a64;
+  --color-cyan: #2cc5d2;
+  --color-mint: #e8f6f6;
+  --color-line: #cfe0e4;
+  --color-body: #3c4f63;
+  --breakpoint-xs: 26rem;
+  --font-sans: var(--font-body), 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif;
+  --font-display: var(--font-head), 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 6rem; -webkit-text-size-adjust: 100%; }
+  /* Máy tính: thu cả giao diện còn 15px cho gọn. Màn hình 2K trở lên mới phóng nhẹ. */
+  @media (min-width: 1024px) { html { font-size: 93.75%; } }
+  @media (min-width: 1900px) { html { font-size: 100%; } }
+  @media (min-width: 2500px) { html { font-size: 118.75%; } }
+  body { @apply bg-white font-sans text-body antialiased; line-height: 1.65; }
+  h1, h2, h3 { @apply font-display font-bold text-navy; text-wrap: balance; line-height: 1.2; overflow-wrap: break-word; }
+  h1 { font-size: clamp(1.65rem, 1.25rem + 1.7vw, 2.75rem); letter-spacing: -0.02em; }
+  h2 { font-size: clamp(1.35rem, 1.2rem + 0.75vw, 1.9rem); letter-spacing: -0.015em; }
+  h3 { font-size: 1.0625rem; line-height: 1.35; }
+  /* Chữ Hán không có dấu cách: cho ngắt theo cụm và bỏ giãn âm. */
+  :lang(zh-Hans) :is(h1, h2, h3) { letter-spacing: 0; line-height: 1.35; word-break: auto-phrase; }
+  a, button, summary { @apply cursor-pointer; }
+  :focus-visible { outline: 3px solid var(--color-cyan); outline-offset: 3px; border-radius: 4px; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, ::before, ::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+  }
+}
+
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-[80rem]; padding-inline: max(clamp(1rem, 4vw, 2.5rem), env(safe-area-inset-left), env(safe-area-inset-right)); }
+  .section { padding-block: clamp(2.75rem, 2.1rem + 2.6vw, 4.5rem); }
+  .btn-primary, .btn-outline { @apply inline-flex min-h-11 items-center justify-center rounded-md px-5 py-2.5 font-semibold transition-colors; }
+  .btn-primary { @apply bg-teal text-white hover:bg-teal-deep; }
+  .btn-light { @apply inline-flex min-h-11 items-center justify-center rounded-md bg-white px-5 py-2.5 font-semibold text-navy transition-colors hover:bg-mint; }
+  .btn-outline { @apply border border-navy/30 text-navy hover:border-navy hover:bg-navy/5; }
+  .link { @apply font-semibold text-teal underline decoration-teal/30 underline-offset-4 transition-colors hover:text-teal-deep hover:decoration-teal; }
+  /* 16px: nhỏ hơn thì iPhone tự phóng trang khi bấm vào ô nhập. */
+  .field { font-size: max(1rem, 16px); }
+  .field { @apply block w-full rounded-md border border-[#8fa5b0] bg-white px-3.5 py-2.5 text-navy; }
+  .chip { @apply inline-flex min-h-10 items-center rounded-full border border-line px-4 text-sm font-medium text-navy transition-colors hover:border-teal; }
+  .chip[aria-current] { @apply border-navy bg-navy text-white; }
+
+  /* Đường nối và nút tròn lấy từ chữ S trong logo iMDS. */
+  .path-node { @apply relative z-10 block size-5 rounded-full border-[5px] border-teal bg-white; }
+
+  .prose > * + * { margin-top: 1.1em; }
+  .prose { max-width: 68ch; font-size: 1rem; line-height: 1.75; }
+  .prose h2 { font-size: 1.3rem; margin-top: 1.8em; }
+  .prose h3 { font-size: 1.2rem; margin-top: 1.5em; }
+  .prose ul { list-style: disc; padding-left: 1.3em; }
+  .prose ol { list-style: decimal; padding-left: 1.3em; }
+  .prose li + li { margin-top: 0.4em; }
+  .prose li::marker { color: var(--color-teal); }
+  .prose a { color: var(--color-teal); text-decoration: underline; text-underline-offset: 3px; }
+  .prose blockquote { border-left: 3px solid var(--color-cyan); padding-left: 1.1em; }
+  .prose img { border-radius: 8px; height: auto; max-width: 100%; }
+  .prose table { display: block; overflow-x: auto; }
+}
+
+@layer components {
+  /* Nền chuyển navy sang teal, lấy từ các trang nội dung của profile. */
+  .brand-field { position: relative; isolation: isolate; overflow: hidden; color: #d6e6ee; background: linear-gradient(112deg, #0b2347 0%, #0b3f68 48%, #0a736f 100%); }
+  .brand-field :is(h1, h2) { color: #fff; }
+  .art { overflow: hidden; background: linear-gradient(135deg, #12396b, #1c6fa8); }
+  .art svg { transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1); }
+  .group:hover .art svg { transform: scale(1.05); }
+  .art-factory { background: linear-gradient(135deg, #0c5b6b, #12917f); }
+  .art-shield { background: linear-gradient(135deg, #0d2c57, #14648f); }
+  .art-leaf { background: linear-gradient(135deg, #0b4a5c, #1a9c8c); }
+  .art-people { background: linear-gradient(135deg, #10406e, #0f8290); }
+  .art-flow { stroke-dasharray: 14 9; }
+  .signal { stroke-dasharray: 5 95; stroke-dashoffset: 5; opacity: 0; }
+  .card { @apply rounded-xl border border-line bg-white transition-[border-color,box-shadow]; }
+  .group.card:hover { border-color: var(--color-teal); box-shadow: 0 14px 34px -18px rgb(14 42 77 / 0.35); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .art-flow { animation: flow 2.4s linear infinite; animation-play-state: paused; }
+  .group:hover .art-flow, .art-live .art-flow { animation-play-state: running; }
+  .signal { opacity: 1; animation: signal 7s linear infinite; }
+  .signal:nth-child(2) { animation-delay: -2.5s; }
+  .signal:nth-child(3) { animation-delay: -4.6s; }
+  .hero-in > * { animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }
+  .hero-in > :nth-child(2) { animation-delay: 0.1s; }
+  .hero-in > :nth-child(3) { animation-delay: 0.2s; }
+  @supports (animation-timeline: view()) {
+    .reveal { animation: rise linear backwards; animation-timeline: view(); animation-range: entry 0% cover 18%; }
+  }
+}
+@keyframes flow { to { stroke-dashoffset: -46; } }
+@keyframes signal { from { stroke-dashoffset: 5; } to { stroke-dashoffset: -100; } }
+@keyframes rise { from { opacity: 0; transform: translateY(26px); } }
+@media print { .reveal { animation: none; } }
