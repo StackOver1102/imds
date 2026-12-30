@@ -5,3 +5,5 @@ node_modules
 uploads
 *.pdf
 !seed-assets/*.pdf
+.github
+deploy

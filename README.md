@@ -32,6 +32,12 @@ docker compose -f docker-compose.prod.yml --profile caddy up -d --build
 
 Bảng dữ liệu được tạo và cập nhật tự động khi ứng dụng khởi động. Cập nhật phiên bản mới: chép mã nguồn mới rồi chạy lại lệnh trên.
 
+## Tự động cập nhật
+
+Mỗi lần đẩy code lên nhánh `main`, GitHub Actions gọi VPS chạy `deploy/deploy.sh`: sao lưu database, dựng bản mới, tự quay về bản cũ nếu lỗi. Xem kết quả ở mục **Actions** trên GitHub.
+
+Trên VPS, mã nguồn nằm ở `/opt/imds`, bản sao lưu ở `/opt/imds-backups` (giữ 14 bản gần nhất). Đừng sửa trực tiếp mã nguồn trên VPS vì lần cập nhật sau sẽ ghi đè. Mật khẩu nằm trong `/opt/imds/.env`.
+
 ## Sao lưu
 
 ```bash
